@@ -1,0 +1,50 @@
+# Nombre del estudiante: Stiven Jessie Centeno Borja
+# Grupo: 2204
+# Programa: Ingeniería de Sistemas
+# Curso: Fundamentos de Programación (213022)
+# Código Fuente: autoría propia
+
+# Función para calcular el total de horas semanales y clasificar la jornada
+def calcular_y_clasificar_jornada(datos_recurso):
+    total_horas = 0
+    # Se suman las horas desde la posición 1 (Lunes) hasta la 5 (Viernes)
+    for i in range(1, len(datos_recurso)):
+        total_horas += datos_recurso[i]
+    
+    # Lógica de negocio según la guía
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+        
+    return total_horas, clasificacion
+
+# Matriz vacía que se llenará con los datos ingresados por el usuario
+matriz_horas = []
+dias_semana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
+
+print("=== REGISTRO DE HORAS SEMANALES DEL EQUIPO ===")
+
+# Ciclo para solicitar los datos de los 4 recursos
+for i in range(4):
+    print(f"\n--- Datos del recurso #{i + 1} ---")
+    nombre = input("Ingrese el nombre del recurso: ")
+    fila_recurso = [nombre]
+    
+    # Ciclo para pedir las horas de lunes a viernes
+    for dia in dias_semana:
+        horas = float(input(f"Ingrese las horas trabajadas el {dia}: "))
+        fila_recurso.append(horas)
+        
+    # Se agrega la fila completa a la matriz
+    matriz_horas.append(fila_recurso)
+
+# Salida: Mostrar el informe final por cada recurso
+print("\n" + "=" * 60)
+print("       INFORME SEMANAL DE HORAS Y JORNADA LABORAL")
+print("=" * 60)
+for recurso in matriz_horas:
+    nombre = recurso[0]
+    horas_semanales, jornada = calcular_y_clasificar_jornada(recurso)
+    print(f"Recurso: {nombre} | Total horas: {horas_semanales:g} | Clasificación: {jornada}")
+print("=" * 60)
